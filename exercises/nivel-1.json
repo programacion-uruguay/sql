@@ -1,0 +1,79 @@
+{
+  "nivel": 1,
+  "titulo": "Nivel 1 — Primeras consultas",
+  "dataset": "datasets/escuela.sql",
+  "ejercicios": [
+    {
+      "id": "n1-e1",
+      "titulo": "1. Todos los alumnos",
+      "consigna": "Mostrá todas las columnas y filas de la tabla alumnos.",
+      "pista": "Usá SELECT * FROM alumnos;",
+      "consultaInicial": "SELECT * FROM alumnos;",
+      "esperado": {
+        "ordenImporta": false,
+        "columnas": ["id", "nombre", "edad", "departamento"],
+        "filas": [
+          [1, "Sofía Rodríguez", 19, "Montevideo"],
+          [2, "Mateo Silva", 22, "Canelones"],
+          [3, "Valentina Pérez", 20, "Montevideo"],
+          [4, "Lucas Fernández", 24, "Maldonado"],
+          [5, "Camila Gómez", 18, "Salto"],
+          [6, "Joaquín Martínez", 21, "Canelones"],
+          [7, "Lucía Bentancor", 23, "Montevideo"],
+          [8, "Tomás Acosta", 20, "Colonia"]
+        ]
+      }
+    },
+    {
+      "id": "n1-e2",
+      "titulo": "2. Alumnos de Montevideo",
+      "consigna": "Listá el nombre y la edad de los alumnos cuyo departamento sea 'Montevideo'.",
+      "pista": "Elegí solo las columnas nombre, edad y filtrá con WHERE departamento = 'Montevideo'.",
+      "consultaInicial": "SELECT nombre, edad\nFROM alumnos\nWHERE ",
+      "esperado": {
+        "ordenImporta": false,
+        "columnas": ["nombre", "edad"],
+        "filas": [
+          ["Sofía Rodríguez", 19],
+          ["Valentina Pérez", 20],
+          ["Lucía Bentancor", 23]
+        ]
+      }
+    },
+    {
+      "id": "n1-e3",
+      "titulo": "3. Cursos por carga horaria",
+      "consigna": "Mostrá el nombre y la carga_horaria de todos los cursos, ordenados de mayor a menor carga horaria.",
+      "pista": "Usá ORDER BY carga_horaria DESC al final de tu consulta.",
+      "consultaInicial": "SELECT nombre, carga_horaria\nFROM cursos\n",
+      "esperado": {
+        "ordenImporta": true,
+        "columnas": ["nombre", "carga_horaria"],
+        "filas": [
+          ["Desarrollo Web Estático", 40],
+          ["Python desde Cero", 36],
+          ["Algoritmos y Lógica", 30],
+          ["Introducción a SQL", 24]
+        ]
+      }
+    },
+    {
+      "id": "n1-e4",
+      "titulo": "4. Alumnos por departamento",
+      "consigna": "Contá cuántos alumnos hay en cada departamento. Devolvé las columnas departamento y total, ordenadas de mayor a menor total.",
+      "pista": "Usá COUNT(*) AS total junto con GROUP BY departamento y ORDER BY total DESC.",
+      "consultaInicial": "SELECT departamento, COUNT(*) AS total\nFROM alumnos\n",
+      "esperado": {
+        "ordenImporta": true,
+        "columnas": ["departamento", "total"],
+        "filas": [
+          ["Montevideo", 3],
+          ["Canelones", 2],
+          ["Salto", 1],
+          ["Maldonado", 1],
+          ["Colonia", 1]
+        ]
+      }
+    }
+  ]
+}

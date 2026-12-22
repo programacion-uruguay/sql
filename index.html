@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PseudoUY SQL — Práctica interactiva</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-badge">SQL</span>
+        <div>
+          <h1>PseudoUY SQL</h1>
+          <p class="subtitle">Práctica interactiva en el navegador · Dataset: Escuela</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label for="exercise-select" class="sr-only">Seleccionar ejercicio</label>
+        <select id="exercise-select" class="select-control" aria-label="Seleccionar ejercicio"></select>
+        <span id="db-status" class="status-pill">Cargando motor...</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Panel 1: Esquema de tablas -->
+      <section class="panel panel-schema" aria-labelledby="schema-heading">
+        <div class="panel-header">
+          <h2 id="schema-heading">Esquema</h2>
+          <span class="panel-meta">Tablas disponibles</span>
+        </div>
+        <div id="schema-list" class="panel-body schema-list">
+          <p class="muted">Cargando esquema...</p>
+        </div>
+      </section>
+
+      <!-- Panel 2: Editor SQL -->
+      <section class="panel panel-editor" aria-labelledby="editor-heading">
+        <div class="panel-header">
+          <h2 id="editor-heading">Editor SQL</h2>
+          <span class="shortcut-hint">Ctrl + Enter para ejecutar</span>
+        </div>
+
+        <div class="panel-body editor-body">
+          <label for="sql-editor" class="sr-only">Consulta SQL</label>
+          <textarea
+            id="sql-editor"
+            class="sql-textarea"
+            spellcheck="false"
+            placeholder="Escribí tu consulta SQL acá..."
+          ></textarea>
+
+          <div class="editor-actions">
+            <button id="run-btn" type="button" class="btn btn-primary">
+              ▶ Ejecutar
+            </button>
+            <button id="reset-btn" type="button" class="btn btn-secondary">
+              ↺ Reiniciar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Consigna + Resultados -->
+      <section class="panel panel-output" aria-labelledby="output-heading">
+        <div class="panel-header">
+          <h2 id="output-heading">Consigna y Resultados</h2>
+          <span id="validation-badge" class="badge badge-neutral">Sin ejecutar</span>
+        </div>
+
+        <div class="panel-body output-body">
+          <article class="exercise-card" aria-live="polite">
+            <div class="exercise-card-top">
+              <h3 id="exercise-title">Cargando ejercicio...</h3>
+              <button id="hint-btn" type="button" class="btn btn-ghost" aria-expanded="false">
+                💡 Ver pista
+              </button>
+            </div>
+            <p id="exercise-prompt" class="exercise-prompt"></p>
+            <p id="exercise-hint" class="exercise-hint" hidden></p>
+          </article>
+
+          <div id="feedback-box" class="feedback-box" hidden aria-live="polite"></div>
+
+          <div id="results-container" class="results-container">
+            <p class="muted">Ejecutá una consulta para ver los resultados acá.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>
